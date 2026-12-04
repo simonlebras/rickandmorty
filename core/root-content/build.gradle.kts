@@ -7,12 +7,6 @@ plugins {
 
 kotlin {
   dependencies {
-    api(libs.jetbrains.compose.runtime)
-  }
-}
-
-dependencyAnalysis {
-  issues {
-    onUnusedDependencies { exclude(libs.jetbrains.compose.runtime) }
+    api(libs.androidx.compose.runtime)
   }
 }
