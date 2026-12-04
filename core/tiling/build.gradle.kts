@@ -10,9 +10,8 @@ kotlin {
   dependencies {
     api(project(":core:paging"))
 
+    api(libs.androidx.compose.runtime)
     api(libs.androidx.compose.runtime.annotation)
-
-    api(libs.jetbrains.compose.runtime)
 
     api(libs.kotlinx.coroutines.core)
 
@@ -25,6 +24,5 @@ kotlin {
 dependencyAnalysis {
   issues {
     onIncorrectConfiguration { exclude(":core:paging") }
-    onUnusedDependencies { exclude(libs.jetbrains.compose.runtime) }
   }
 }

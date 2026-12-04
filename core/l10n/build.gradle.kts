@@ -8,17 +8,11 @@ kotlin {
   dependencies {
     api(libs.jetbrains.compose.resources)
 
-    implementation(libs.jetbrains.compose.runtime)
+    implementation(libs.androidx.compose.runtime)
   }
 }
 
 compose.resources {
   packageOfResClass = "app.rickandmorty.core.l10n.resources"
   publicResClass = true
-}
-
-dependencyAnalysis {
-  issues {
-    onUnusedDependencies { exclude(libs.jetbrains.compose.runtime) }
-  }
 }

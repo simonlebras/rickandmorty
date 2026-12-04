@@ -8,12 +8,6 @@ kotlin {
   dependencies {
     api(project(":core:startup"))
 
-    implementation(libs.jetbrains.compose.runtime)
-  }
-}
-
-dependencyAnalysis {
-  issues {
-    onUnusedDependencies { exclude(libs.jetbrains.compose.runtime) }
+    implementation(libs.androidx.compose.runtime)
   }
 }
