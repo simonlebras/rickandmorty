@@ -1,5 +1,6 @@
 package app.rickandmorty.ui.settings.language
 
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -84,7 +85,7 @@ private fun LanguageSettingsScreen(
 
       else -> {
         LazyColumn(
-          modifier = Modifier.fillMaxSize().selectableGroup(),
+          modifier = Modifier.fillMaxSize().consumeWindowInsets(contentPadding).selectableGroup(),
           contentPadding = contentPadding,
         ) {
           items(
