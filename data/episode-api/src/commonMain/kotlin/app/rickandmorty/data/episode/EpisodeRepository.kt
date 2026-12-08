@@ -1,10 +1,8 @@
 package app.rickandmorty.data.episode
 
-import app.rickandmorty.core.paging.Page
+import androidx.paging.PagingData
 import kotlinx.coroutines.flow.Flow
 
 public interface EpisodeRepository {
-  public fun getEpisodePage(page: Int): Flow<Page<Episode>>
-
-  public suspend fun refreshEpisodes()
+  public fun getPagedEpisodes(): Flow<PagingData<Episode>>
 }

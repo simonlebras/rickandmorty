@@ -1,10 +1,8 @@
 package app.rickandmorty.data.location
 
-import app.rickandmorty.core.paging.Page
+import androidx.paging.PagingData
 import kotlinx.coroutines.flow.Flow
 
 public interface LocationRepository {
-  public fun getLocationPage(page: Int): Flow<Page<Location>>
-
-  public suspend fun refreshLocations()
+  public fun getPagedLocations(): Flow<PagingData<Location>>
 }

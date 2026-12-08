@@ -1,6 +1,7 @@
 package app.rickandmorty.ui.episode.list
 
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
@@ -11,28 +12,24 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.unit.dp
+import androidx.paging.compose.LazyPagingItems
+import androidx.paging.compose.collectAsLazyPagingItems
 import app.rickandmorty.core.designsystem.component.SettingsNavButton
 import app.rickandmorty.core.designsystem.icon.RamIcons
 import app.rickandmorty.core.l10n.resources.Res as L10nRes
 import app.rickandmorty.core.l10n.resources.episode_list_empty
 import app.rickandmorty.core.l10n.resources.episode_list_title
-import app.rickandmorty.core.tiling.isSettled
 import app.rickandmorty.core.ui.Empty
 import app.rickandmorty.core.ui.HazeScaffold
+import app.rickandmorty.core.ui.PagedList
 import app.rickandmorty.core.ui.ReportDrawnWhen
-import app.rickandmorty.core.ui.TiledList
-import app.rickandmorty.core.ui.UiMessages
-import app.rickandmorty.core.ui.rememberTiledLazyListState
-import app.rickandmorty.core.ui.scrollToFirstPage
+import app.rickandmorty.core.ui.isReady
 import app.rickandmorty.data.episode.Episode
-import com.tunjid.mutator.compose.produceStateWithLifecycle
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
@@ -43,15 +40,14 @@ import org.jetbrains.compose.resources.stringResource
 internal fun EpisodeListScreen(
   onNavigateToSettings: () -> Unit,
   reselectEvents: Flow<Unit> = emptyFlow(),
-  stateHolder: EpisodeListStateHolder = metroViewModel<EpisodeListViewModel>(),
+  viewModel: EpisodeListViewModel = metroViewModel(),
 ) {
-  val uiState = stateHolder.produceStateWithLifecycle()
+  val episodes = viewModel.episodes.collectAsLazyPagingItems()
 
-  ReportDrawnWhen { uiState.isSettled }
+  ReportDrawnWhen { episodes.isReady }
 
   EpisodeListContent(
-    uiState = uiState,
-    onAction = stateHolder.accept,
+    episodes = episodes,
     onNavigateToSettings = onNavigateToSettings,
     reselectEvents = reselectEvents,
   )
@@ -59,32 +55,18 @@ internal fun EpisodeListScreen(
 
 @Composable
 internal fun EpisodeListContent(
-  uiState: EpisodeListUiState,
-  onAction: (EpisodeListAction) -> Unit,
+  episodes: LazyPagingItems<Episode>,
   onNavigateToSettings: () -> Unit,
   modifier: Modifier = Modifier,
   reselectEvents: Flow<Unit> = emptyFlow(),
 ) {
-  val listState = rememberTiledLazyListState(uiState, Episode::id)
+  val listState = rememberLazyListState()
   val snackbarHostState = remember { SnackbarHostState() }
   val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
 
-  val currentUiState by rememberUpdatedState(uiState)
-  val currentOnAction by rememberUpdatedState(onAction)
-  LaunchedEffect(reselectEvents) {
-    reselectEvents.collect {
-      listState.scrollToFirstPage(currentUiState, Episode::id) {
-        currentOnAction(EpisodeListAction.Tile(it))
-      }
-    }
+  LaunchedEffect(reselectEvents, listState) {
+    reselectEvents.collect { listState.animateScrollToItem(0) }
   }
-
-  UiMessages(
-    messages = uiState.messages,
-    snackbarHostState = snackbarHostState,
-    onAction = onAction,
-    onMessageShown = { onAction(EpisodeListAction.MessageShown(it)) },
-  )
 
   HazeScaffold(
     modifier = modifier,
@@ -96,12 +78,12 @@ internal fun EpisodeListContent(
     },
     snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
   ) { contentPadding ->
-    TiledList(
-      state = uiState,
+    PagedList(
+      items = episodes,
       itemKey = Episode::id,
-      onAction = { onAction(EpisodeListAction.Tile(it)) },
       modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
       listState = listState,
+      snackbarHostState = snackbarHostState,
       contentPadding = contentPadding,
       empty = {
         Empty(

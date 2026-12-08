@@ -1,19 +1,17 @@
 package app.rickandmorty.data.location
 
-import app.rickandmorty.core.paging.Page
+import androidx.paging.PagingData
+import androidx.paging.map
 import app.rickandmorty.data.database.entity.LocationEntity
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 
 @ContributesBinding(AppScope::class)
 internal class LocationRepositoryImpl(private val pages: LocationPageStore) : LocationRepository {
-  override fun getLocationPage(page: Int): Flow<Page<Location>> =
-    pages.page(page) { it.toLocation() }
-
-  override suspend fun refreshLocations() {
-    pages.invalidateAll()
-  }
+  override fun getPagedLocations(): Flow<PagingData<Location>> =
+    pages.paged().map { pagingData -> pagingData.map { it.toLocation() } }
 }
 
 private fun LocationEntity.toLocation(): Location =
