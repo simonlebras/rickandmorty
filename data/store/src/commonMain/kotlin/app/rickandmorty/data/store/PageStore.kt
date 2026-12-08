@@ -1,13 +1,23 @@
 package app.rickandmorty.data.store
 
-import app.rickandmorty.core.paging.Page
+import androidx.paging.ExperimentalPagingApi
+import androidx.paging.Pager
+import androidx.paging.PagingConfig
+import androidx.paging.PagingData
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flow
 import org.mobilenativefoundation.store6.core.ExperimentalStoreApi
-import org.mobilenativefoundation.store6.core.Freshness
 import org.mobilenativefoundation.store6.core.Store
 import org.mobilenativefoundation.store6.core.StoreKey
 import org.mobilenativefoundation.store6.core.StoreNamespace
 import org.mobilenativefoundation.store6.core.store
+import org.mobilenativefoundation.store6.paging.StoreRemoteMediator
+import org.mobilenativefoundation.store6.paging.pagingSourceFactory
+
+private const val FIRST_PAGE_KEY = 1
+private val DEFAULT_PAGING_CONFIG =
+  PagingConfig(pageSize = 20, initialLoadSize = 20, enablePlaceholders = false)
 
 public data class StoredPage<out E>(val entities: List<E>, val nextPage: Int?)
 
@@ -39,16 +49,44 @@ public abstract class PageStore<E : Any>(name: String, persistence: StorePersist
 
   protected abstract suspend fun deleteAll()
 
-  public fun <T> page(page: Int, toItem: (E) -> T): Flow<Page<T>> =
-    store
-      .stream(PageKey(namespace, page), Freshness.CachedOrFetch)
-      .toPages(items = { stored -> stored.entities.map(toItem) }, nextPage = { it.nextPage })
-
-  public suspend fun invalidateAll() {
-    store.invalidateNamespace(namespace)
+  @OptIn(ExperimentalStoreApi::class, ExperimentalPagingApi::class)
+  public fun paged(config: PagingConfig = DEFAULT_PAGING_CONFIG): Flow<PagingData<E>> = flow {
+    val factory = store.pagingSourceFactory {
+      items { stored -> stored.entities }
+      pageKey { paginationKey, _ -> PageKey(namespace, paginationKey ?: FIRST_PAGE_KEY) }
+      prevKey { key, _ -> (key.page - 1).takeIf { it >= FIRST_PAGE_KEY } }
+      nextKey { _, stored -> stored.nextPage }
+      refreshKey { null }
+    }
+    try {
+      emitAll(
+        Pager(
+            config = config,
+            remoteMediator = PageRemoteMediator(),
+            pagingSourceFactory = factory::invoke,
+          )
+          .flow,
+      )
+    } finally {
+      factory.invalidate()
+    }
   }
 
-  private class PageKey(override val namespace: StoreNamespace, val page: Int) : StoreKey {
+  @OptIn(ExperimentalStoreApi::class, ExperimentalPagingApi::class)
+  private inner class PageRemoteMediator :
+    StoreRemoteMediator<PageKey, StoredPage<E>, Int, E>(store) {
+    override suspend fun initialize(): InitializeAction = InitializeAction.SKIP_INITIAL_REFRESH
+
+    override fun pageKey(paginationKey: Int?, loadSize: Int): PageKey =
+      PageKey(namespace, paginationKey ?: FIRST_PAGE_KEY)
+
+    override fun nextKey(key: PageKey, value: StoredPage<E>): Int? = value.nextPage
+
+    override fun prevKey(key: PageKey, value: StoredPage<E>): Int? =
+      (key.page - 1).takeIf { it >= FIRST_PAGE_KEY }
+  }
+
+  private data class PageKey(override val namespace: StoreNamespace, val page: Int) : StoreKey {
     override fun canonicalId(): String = page.toString()
   }
 }

@@ -1,20 +1,18 @@
 package app.rickandmorty.data.character
 
-import app.rickandmorty.core.paging.Page
+import androidx.paging.PagingData
+import androidx.paging.map
 import app.rickandmorty.data.database.entity.CharacterEntity
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 
 @ContributesBinding(AppScope::class)
 internal class CharacterRepositoryImpl(private val pages: CharacterPageStore) :
   CharacterRepository {
-  override fun getCharacterPage(page: Int): Flow<Page<Character>> =
-    pages.page(page) { it.toCharacter() }
-
-  override suspend fun refreshCharacters() {
-    pages.invalidateAll()
-  }
+  override fun getPagedCharacters(): Flow<PagingData<Character>> =
+    pages.paged().map { pagingData -> pagingData.map { it.toCharacter() } }
 }
 
 private fun CharacterEntity.toCharacter(): Character =
