@@ -28,8 +28,9 @@
       matchStrings: [
         "\\[ktfmt\\][^\\[]*?version\\s*=\\s*\"(?<currentValue>[^\"]+)\""
       ],
-      "datasourceTemplate": "github-releases",
-      "depNameTemplate": "Kotlin/ktfmt",
+      datasourceTemplate: "maven",
+      registryUrlTemplate: "https://repo1.maven.org/maven2",
+      depNameTemplate: "org.jetbrains.kotlinx:ktfmt",
     },
     {
       customType: "regex",
