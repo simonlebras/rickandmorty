@@ -43,6 +43,7 @@ dependencies {
   compileOnly(libs.android.tools.common)
   compileOnly(libs.android.tools.gradleapi)
   compileOnly(plugin(libs.plugins.aboutlibraries))
+  compileOnly(plugin(libs.plugins.apollo))
   compileOnly(plugin(libs.plugins.compose.compiler))
   compileOnly(plugin(libs.plugins.dependencyanalysis))
   compileOnly(plugin(libs.plugins.firebase.perf))
@@ -69,6 +70,9 @@ gradlePlugin {
     }
     register("app.rickandmorty.android-test") {
       implementationClass = "app.rickandmorty.gradle.plugin.AndroidTestPlugin"
+    }
+    register("app.rickandmorty.apollo") {
+      implementationClass = "app.rickandmorty.gradle.plugin.ApolloPlugin"
     }
     register("app.rickandmorty.codehealth") {
       implementationClass = "app.rickandmorty.gradle.plugin.CodeHealthPlugin"

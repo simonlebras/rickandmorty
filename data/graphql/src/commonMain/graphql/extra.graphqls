@@ -1,0 +1,72 @@
+extend schema
+  @link(
+    url: "https://specs.apollo.dev/cache/v0.4"
+    import: ["@typePolicy", "@fieldPolicy", "@embeddedField"]
+  )
+  @link(
+    url: "https://specs.apollo.dev/nullability/v0.4"
+    import: ["@semanticNonNull", "@semanticNonNullField", "@catch", "@catchByDefault", "CatchTo"]
+  )
+  @catchByDefault(to: THROW)
+
+extend type Character
+  @typePolicy(keyFields: "id")
+  @semanticNonNullField(name: "id")
+  @semanticNonNullField(name: "name")
+  @semanticNonNullField(name: "status")
+  @semanticNonNullField(name: "species")
+  @semanticNonNullField(name: "type")
+  @semanticNonNullField(name: "gender")
+  @semanticNonNullField(name: "image")
+  @semanticNonNullField(name: "episode", levels: [1])
+  @semanticNonNullField(name: "created")
+
+extend type Location
+  @typePolicy(keyFields: "id")
+  @semanticNonNullField(name: "id")
+  @semanticNonNullField(name: "name")
+  @semanticNonNullField(name: "type")
+  @semanticNonNullField(name: "dimension")
+  @semanticNonNullField(name: "residents", levels: [1])
+  @semanticNonNullField(name: "created")
+
+extend type Episode
+  @typePolicy(keyFields: "id")
+  @semanticNonNullField(name: "id")
+  @semanticNonNullField(name: "name")
+  @semanticNonNullField(name: "air_date")
+  @semanticNonNullField(name: "episode")
+  @semanticNonNullField(name: "characters", levels: [1])
+  @semanticNonNullField(name: "created")
+
+extend type Query
+  @fieldPolicy(forField: "character", keyArgs: "id")
+  @fieldPolicy(forField: "charactersByIds", keyArgs: "ids")
+  @fieldPolicy(forField: "location", keyArgs: "id")
+  @fieldPolicy(forField: "locationsByIds", keyArgs: "ids")
+  @fieldPolicy(forField: "episode", keyArgs: "id")
+  @fieldPolicy(forField: "episodesByIds", keyArgs: "ids")
+  @embeddedField(name: "characters")
+  @embeddedField(name: "locations")
+  @embeddedField(name: "episodes")
+  @semanticNonNullField(name: "characters")
+  @semanticNonNullField(name: "locations")
+  @semanticNonNullField(name: "episodes")
+  @semanticNonNullField(name: "charactersByIds", levels: [0])
+  @semanticNonNullField(name: "locationsByIds", levels: [0])
+  @semanticNonNullField(name: "episodesByIds", levels: [0])
+
+extend type Characters
+  @embeddedField(name: "info")
+  @semanticNonNullField(name: "info")
+  @semanticNonNullField(name: "results", levels: [0, 1])
+
+extend type Locations
+  @embeddedField(name: "info")
+  @semanticNonNullField(name: "info")
+  @semanticNonNullField(name: "results", levels: [0, 1])
+
+extend type Episodes
+  @embeddedField(name: "info")
+  @semanticNonNullField(name: "info")
+  @semanticNonNullField(name: "results", levels: [0, 1])

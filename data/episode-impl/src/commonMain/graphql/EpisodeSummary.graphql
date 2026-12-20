@@ -1,0 +1,6 @@
+fragment EpisodeSummary on Episode {
+  id
+  name
+  airDate: air_date
+  episode
+}

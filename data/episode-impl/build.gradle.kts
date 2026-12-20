@@ -1,17 +1,21 @@
+import app.rickandmorty.gradle.dsl.apolloOperations
+
 plugins {
+  alias(libs.plugins.rickandmorty.apollo)
   alias(libs.plugins.rickandmorty.codehealth)
   alias(libs.plugins.rickandmorty.kotlin.multiplatform)
   alias(libs.plugins.rickandmorty.metro)
-
-  alias(libs.plugins.kotlin.serialization)
 }
+
+apolloOperations(
+  packageName = "app.rickandmorty.data.episode.graphql",
+  schema = project(":data:graphql"),
+)
 
 kotlin {
   dependencies {
     api(project(":data:episode-api"))
 
-    implementation(project(":data:database-api"))
-    implementation(project(":data:rest"))
-    implementation(project(":data:store"))
+    implementation(project(":data:graphql"))
   }
 }

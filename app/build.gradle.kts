@@ -70,7 +70,6 @@ dependencies {
   implementation(project(":core:coroutines"))
   implementation(project(":core:design-system"))
   implementation(project(":core:filesystem"))
-  implementation(project(":core:json"))
   implementation(project(":core:ktor"))
   implementation(project(":core:l10n"))
   implementation(project(":core:process-lifecycle"))
@@ -80,12 +79,11 @@ dependencies {
   implementation(project(":core:ui"))
 
   implementation(project(":data:character-impl"))
-  implementation(project(":data:database-impl"))
   implementation(project(":data:episode-impl"))
+  implementation(project(":data:graphql"))
   implementation(project(":data:license-impl"))
   implementation(project(":data:locale-impl"))
   implementation(project(":data:location-impl"))
-  implementation(project(":data:rest"))
   implementation(project(":data:theme-impl"))
 
   implementation(project(":ui:character-api"))

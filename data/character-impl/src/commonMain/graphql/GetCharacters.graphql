@@ -1,0 +1,10 @@
+query GetCharacters($page: Int!) {
+  characters(page: $page) {
+    info {
+      ...PaginationInfo
+    }
+    results {
+      ...CharacterSummary
+    }
+  }
+}

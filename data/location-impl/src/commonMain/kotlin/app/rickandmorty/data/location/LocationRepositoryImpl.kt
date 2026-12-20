@@ -1,18 +1,26 @@
 package app.rickandmorty.data.location
 
 import androidx.paging.PagingData
-import androidx.paging.map
-import app.rickandmorty.data.database.entity.LocationEntity
+import app.rickandmorty.data.graphql.ApolloPage
+import app.rickandmorty.data.graphql.ApolloPager
+import app.rickandmorty.data.location.graphql.GetLocationsQuery
+import app.rickandmorty.data.location.graphql.fragment.LocationSummary
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.map
 
 @ContributesBinding(AppScope::class)
-internal class LocationRepositoryImpl(private val pages: LocationPageStore) : LocationRepository {
+internal class LocationRepositoryImpl(
+  private val pager: ApolloPager,
+) : LocationRepository {
   override fun getPagedLocations(): Flow<PagingData<Location>> =
-    pages.paged().map { pagingData -> pagingData.map { it.toLocation() } }
+    pager.pagedFlow(queryFactory = ::GetLocationsQuery) { data ->
+      ApolloPage(
+        items = data.locations.results.map { it.locationSummary.toLocation() },
+        nextPage = data.locations.info.paginationInfo.next,
+      )
+    }
 }
 
-private fun LocationEntity.toLocation(): Location =
+private fun LocationSummary.toLocation(): Location =
   Location(id = id, name = name, type = type, dimension = dimension)

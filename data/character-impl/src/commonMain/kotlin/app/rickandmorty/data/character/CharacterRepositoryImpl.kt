@@ -1,21 +1,28 @@
 package app.rickandmorty.data.character
 
 import androidx.paging.PagingData
-import androidx.paging.map
-import app.rickandmorty.data.database.entity.CharacterEntity
+import app.rickandmorty.data.character.graphql.GetCharactersQuery
+import app.rickandmorty.data.character.graphql.fragment.CharacterSummary
+import app.rickandmorty.data.graphql.ApolloPage
+import app.rickandmorty.data.graphql.ApolloPager
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.map
 
 @ContributesBinding(AppScope::class)
-internal class CharacterRepositoryImpl(private val pages: CharacterPageStore) :
-  CharacterRepository {
+internal class CharacterRepositoryImpl(
+  private val pager: ApolloPager,
+) : CharacterRepository {
   override fun getPagedCharacters(): Flow<PagingData<Character>> =
-    pages.paged().map { pagingData -> pagingData.map { it.toCharacter() } }
+    pager.pagedFlow(queryFactory = ::GetCharactersQuery) { data ->
+      ApolloPage(
+        items = data.characters.results.map { it.characterSummary.toCharacter() },
+        nextPage = data.characters.info.paginationInfo.next,
+      )
+    }
 }
 
-private fun CharacterEntity.toCharacter(): Character =
+private fun CharacterSummary.toCharacter(): Character =
   Character(
     id = id,
     name = name,

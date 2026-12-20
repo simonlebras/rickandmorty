@@ -1,0 +1,6 @@
+fragment LocationSummary on Location {
+  id
+  name
+  type
+  dimension
+}

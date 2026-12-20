@@ -23,10 +23,6 @@ dependencyResolutionManagement {
       }
     }
     mavenCentral()
-    maven("https://central.sonatype.com/repository/maven-snapshots/") {
-      mavenContent { snapshotsOnly() }
-      content { includeGroup("org.mobilenativefoundation.store") }
-    }
   }
 }
 
@@ -83,7 +79,6 @@ include(
   ":core:datastore",
   ":core:design-system",
   ":core:filesystem",
-  ":core:json",
   ":core:ktor",
   ":core:l10n",
   ":core:logger-crashlytics",
@@ -99,20 +94,17 @@ include(
   ":core:ui-tooling-preview",
   ":data:character-api",
   ":data:character-impl",
-  ":data:database-api",
-  ":data:database-impl",
   ":data:debug-api",
   ":data:debug-impl",
   ":data:episode-api",
   ":data:episode-impl",
+  ":data:graphql",
   ":data:license-api",
   ":data:license-impl",
   ":data:locale-api",
   ":data:locale-impl",
   ":data:location-api",
   ":data:location-impl",
-  ":data:rest",
-  ":data:store",
   ":data:theme-api",
   ":data:theme-impl",
   ":ui:character-api",

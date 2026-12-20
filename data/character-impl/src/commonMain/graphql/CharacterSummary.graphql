@@ -1,0 +1,9 @@
+fragment CharacterSummary on Character {
+  id
+  name
+  status
+  species
+  type
+  gender
+  image
+}

@@ -8,7 +8,7 @@ plugins {
   alias(libs.plugins.android.multiplatformlibrary) apply false
   alias(libs.plugins.android.test) apply false
   alias(libs.plugins.androidx.baselineprofile) apply false
-  alias(libs.plugins.androidx.room) apply false
+  alias(libs.plugins.apollo) apply false
   alias(libs.plugins.compose.compiler) apply false
   alias(libs.plugins.compose.multiplatform) apply false
   alias(libs.plugins.dependencyanalysis) apply false
@@ -17,7 +17,6 @@ plugins {
   alias(libs.plugins.googleservices) apply false
   alias(libs.plugins.kotlin.multiplatform) apply false
   alias(libs.plugins.kotlin.serialization) apply false
-  alias(libs.plugins.ksp) apply false
   alias(libs.plugins.metro) apply false
   alias(libs.plugins.snapshottable) apply false
   alias(libs.plugins.tapmoc) apply false

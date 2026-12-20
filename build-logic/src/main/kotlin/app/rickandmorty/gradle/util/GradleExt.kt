@@ -20,10 +20,6 @@ internal fun DependencyHandler.implementation(vararg dependencyNotations: Any) {
   dependencyNotations.forEach { add("implementation", it) }
 }
 
-internal fun DependencyHandler.ksp(vararg dependencyNotations: Any) {
-  dependencyNotations.forEach { add("ksp", it) }
-}
-
 internal fun DependencyHandler.lintChecks(vararg dependencyNotations: Any) {
   dependencyNotations.forEach { add("lintChecks", it) }
 }

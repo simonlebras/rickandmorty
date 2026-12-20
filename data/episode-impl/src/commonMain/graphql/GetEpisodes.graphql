@@ -1,0 +1,10 @@
+query GetEpisodes($page: Int!) {
+  episodes(page: $page) {
+    info {
+      ...PaginationInfo
+    }
+    results {
+      ...EpisodeSummary
+    }
+  }
+}
