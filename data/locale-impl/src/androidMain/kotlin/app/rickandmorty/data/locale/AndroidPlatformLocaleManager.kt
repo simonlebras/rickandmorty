@@ -32,12 +32,12 @@ internal class AndroidPlatformLocaleManager(
 ) : PlatformLocaleManager {
   override fun getAppLocale(): Flow<AppLocale> {
     return callbackFlow {
-      trySend(AppCompatDelegate.getApplicationLocales().toAppLocale())
+      val _ = trySend(AppCompatDelegate.getApplicationLocales().toAppLocale())
 
       val receiver =
         object : BroadcastReceiver() {
           override fun onReceive(context: Context, intent: Intent) {
-            trySend(AppCompatDelegate.getApplicationLocales().toAppLocale())
+            val _ = trySend(AppCompatDelegate.getApplicationLocales().toAppLocale())
           }
         }
       context.registerReceiver(
