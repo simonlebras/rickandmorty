@@ -13,6 +13,7 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.ui.NavDisplay
 import app.rickandmorty.core.designsystem.theme.LocalSharedTransitionScope
 import app.rickandmorty.core.ui.LocalHazeState
+import app.rickandmorty.core.ui.rememberExitAlwaysNavigationSuiteScrollBehavior
 import app.rickandmorty.core.ui.rememberNavigationSuiteSceneStrategy
 import dev.chrisbanes.haze.rememberHazeState
 
@@ -37,6 +38,7 @@ fun RamApp(
     rememberNavigationSuiteSceneStrategy<NavKey>(
       navigationSuiteState = appState,
       onTopLevelRouteClick = onTopLevelRouteClick,
+      scrollBehavior = rememberExitAlwaysNavigationSuiteScrollBehavior(),
     )
 
   CompositionLocalProvider(LocalHazeState provides hazeState) {
