@@ -60,8 +60,9 @@ private data class NavigationSuiteSceneDecorator<T : Any>(
       NavigationSuiteScaffoldDefaults.calculateFromAdaptiveInfo(currentWindowAdaptiveInfoV2())
     NestedNavigationSuiteScaffold(
       navigationSuite = {
-        val canUseMoveableNavigationSuite =
-          LocalNavAnimatedContentScope.current.transition.targetState == EnterExitState.Visible
+        val transition = LocalNavAnimatedContentScope.current.transition
+        val effectiveTargetState = transition.pendingTargetState ?: transition.targetState
+        val canUseMoveableNavigationSuite = effectiveTargetState == EnterExitState.Visible
         if (canUseMoveableNavigationSuite) {
           movableNavigationSuite(Modifier, navigationSuiteType)
         } else {
