@@ -52,7 +52,7 @@ mutator = "2.0.2"
 okio = "3.18.2"
 slack-compose-lints = "1.6.1"
 snapshottable = "0.1.8"
-store = "6.0.0-SNAPSHOT"
+store = "6.0.0-alpha01"
 tapmoc = "0.5.0"
 testparameterinjector = "1.25"
 truth = "1.4.5"
@@ -178,9 +178,9 @@ okio = { group = "com.squareup.okio", name = "okio", version.ref = "okio" }
 
 slack-compose-lints = { group = "com.slack.lint.compose", name = "compose-lint-checks", version.ref = "slack-compose-lints" }
 
-store-core = { group = "org.mobilenativefoundation.store", name = "core", version.ref = "store" }
-store-paging = { group = "org.mobilenativefoundation.store", name = "paging-androidx", version.ref = "store" }
-store-room = { group = "org.mobilenativefoundation.store", name = "room", version.ref = "store" }
+store-core = { group = "org.mobilenativefoundation.store", name = "store6-core", version.ref = "store" }
+store-paging = { group = "org.mobilenativefoundation.store", name = "store6-paging-androidx", version.ref = "store" }
+store-room = { group = "org.mobilenativefoundation.store", name = "store6-room", version.ref = "store" }
 
 testparameterinjector = { group = "com.google.testparameterinjector", name = "test-parameter-injector", version.ref = "testparameterinjector" }
 
