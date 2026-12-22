@@ -4,6 +4,9 @@
     <style name="Theme.Ram" parent="Theme.AppCompat.DayNight.NoActionBar" />
 
     <style name="Theme.Ram.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_portal</item>
+        <item name="windowSplashScreenIconBackgroundColor">#FF0B101B</item>
         <item name="android:windowLightStatusBar">?isLightTheme</item>
         <item name="android:windowLightNavigationBar">?isLightTheme</item>
 
