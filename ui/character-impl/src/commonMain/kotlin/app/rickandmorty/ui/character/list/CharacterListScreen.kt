@@ -1,12 +1,15 @@
 package app.rickandmorty.ui.character.list
 
+import androidx.compose.animation.core.InfiniteTransition
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.Icon
-import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -21,6 +24,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
@@ -35,9 +43,12 @@ import app.rickandmorty.core.l10n.resources.character_list_empty
 import app.rickandmorty.core.l10n.resources.character_list_title
 import app.rickandmorty.core.ui.CharacterStatusIndicator
 import app.rickandmorty.core.ui.Empty
+import app.rickandmorty.core.ui.GlassItem
 import app.rickandmorty.core.ui.HazeScaffold
-import app.rickandmorty.core.ui.PagedList
+import app.rickandmorty.core.ui.MetadataTag
+import app.rickandmorty.core.ui.PagedGrid
 import app.rickandmorty.core.ui.ReportDrawnWhen
+import app.rickandmorty.core.ui.color
 import app.rickandmorty.core.ui.isReady
 import app.rickandmorty.core.ui.label
 import app.rickandmorty.core.ui.tooling.preview.ProvideColorImagePreviewHandler
@@ -72,12 +83,13 @@ internal fun CharacterListContent(
   modifier: Modifier = Modifier,
   reselectEvents: Flow<Unit> = emptyFlow(),
 ) {
-  val listState = rememberLazyListState()
+  val gridState = rememberLazyGridState()
   val snackbarHostState = remember { SnackbarHostState() }
   val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
+  val pulseTransition = rememberInfiniteTransition(label = "status-pulse")
 
-  LaunchedEffect(reselectEvents, listState) {
-    reselectEvents.collect { listState.animateScrollToItem(0) }
+  LaunchedEffect(reselectEvents, gridState) {
+    reselectEvents.collect { gridState.animateScrollToItem(0) }
   }
 
   HazeScaffold(
@@ -90,11 +102,11 @@ internal fun CharacterListContent(
     },
     snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
   ) { contentPadding ->
-    PagedList(
+    PagedGrid(
       items = characters,
       itemKey = Character::id,
       modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
-      listState = listState,
+      gridState = gridState,
       snackbarHostState = snackbarHostState,
       contentPadding = contentPadding,
       empty = {
@@ -110,33 +122,70 @@ internal fun CharacterListContent(
         )
       },
     ) { character ->
-      CharacterItem(character)
+      CharacterItem(character = character, pulseTransition = pulseTransition)
     }
   }
 }
 
 @Composable
-private fun CharacterItem(character: Character) {
-  ListItem(
-    supportingContent = {
-      Row(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-      ) {
-        CharacterStatusIndicator(status = character.status)
-
-        Text(text = stringResource(character.status.label))
-      }
-    },
+private fun CharacterItem(
+  character: Character,
+  pulseTransition: InfiniteTransition,
+) {
+  val statusColor = character.status.color
+  val imageShape = MaterialTheme.shapes.small
+  GlassItem(
     leadingContent = {
       AsyncImage(
         model = character.image,
         contentDescription = null,
-        modifier = Modifier.size(64.dp).clip(MaterialTheme.shapes.small),
+        modifier =
+          Modifier.size(80.dp)
+            .clip(imageShape)
+            .border(
+              width = 2.dp,
+              color = statusColor.copy(alpha = 0.7f),
+              shape = imageShape,
+            ),
+        contentScale = ContentScale.Crop,
       )
     },
+    modifier = Modifier.fillMaxWidth(),
+    accentColor = statusColor,
   ) {
-    Text(text = character.name)
+    Text(
+      text = character.name,
+      style = MaterialTheme.typography.titleMedium,
+      maxLines = 1,
+      overflow = TextOverflow.Ellipsis,
+    )
+
+    Row(
+      horizontalArrangement = Arrangement.spacedBy(6.dp),
+      verticalAlignment = Alignment.CenterVertically,
+    ) {
+      with(pulseTransition) { CharacterStatusIndicator(status = character.status) }
+
+      val statusLabel = stringResource(character.status.label)
+      val secondaryColor = MaterialTheme.colorScheme.onSurfaceVariant
+      Text(
+        text =
+          remember(statusLabel, statusColor, character.gender.name, secondaryColor) {
+            buildAnnotatedString {
+              withStyle(SpanStyle(color = statusColor)) { append(statusLabel) }
+              withStyle(SpanStyle(color = secondaryColor)) {
+                append(" • ")
+                append(character.gender.name)
+              }
+            }
+          },
+        style = MaterialTheme.typography.bodySmall,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+      )
+    }
+
+    MetadataTag(text = character.species.name)
   }
 }
 
@@ -164,7 +213,10 @@ private fun CharacterItemPreview(
 ) {
   RamTheme {
     ProvideColorImagePreviewHandler {
-      CharacterItem(character = character)
+      CharacterItem(
+        character = character,
+        pulseTransition = rememberInfiniteTransition(label = "status-pulse"),
+      )
     }
   }
 }

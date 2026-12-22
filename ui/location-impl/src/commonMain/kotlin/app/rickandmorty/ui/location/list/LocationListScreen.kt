@@ -1,10 +1,14 @@
 package app.rickandmorty.ui.location.list
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.Icon
-import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -16,6 +20,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
@@ -25,8 +30,10 @@ import app.rickandmorty.core.l10n.resources.Res as L10nRes
 import app.rickandmorty.core.l10n.resources.location_list_empty
 import app.rickandmorty.core.l10n.resources.location_list_title
 import app.rickandmorty.core.ui.Empty
+import app.rickandmorty.core.ui.GlassItem
 import app.rickandmorty.core.ui.HazeScaffold
-import app.rickandmorty.core.ui.PagedList
+import app.rickandmorty.core.ui.MetadataTag
+import app.rickandmorty.core.ui.PagedGrid
 import app.rickandmorty.core.ui.ReportDrawnWhen
 import app.rickandmorty.core.ui.isReady
 import app.rickandmorty.data.location.Location
@@ -60,12 +67,12 @@ internal fun LocationListContent(
   modifier: Modifier = Modifier,
   reselectEvents: Flow<Unit> = emptyFlow(),
 ) {
-  val listState = rememberLazyListState()
+  val gridState = rememberLazyGridState()
   val snackbarHostState = remember { SnackbarHostState() }
   val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
 
-  LaunchedEffect(reselectEvents, listState) {
-    reselectEvents.collect { listState.animateScrollToItem(0) }
+  LaunchedEffect(reselectEvents, gridState) {
+    reselectEvents.collect { gridState.animateScrollToItem(0) }
   }
 
   HazeScaffold(
@@ -78,11 +85,11 @@ internal fun LocationListContent(
     },
     snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
   ) { contentPadding ->
-    PagedList(
+    PagedGrid(
       items = locations,
       itemKey = Location::id,
       modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
-      listState = listState,
+      gridState = gridState,
       snackbarHostState = snackbarHostState,
       contentPadding = contentPadding,
       empty = {
@@ -105,8 +112,50 @@ internal fun LocationListContent(
 
 @Composable
 private fun LocationItem(location: Location) {
-  ListItem(supportingContent = { Text(text = location.dimension) }) {
-    Text(text = location.name)
+  GlassItem(
+    leadingContent = {
+      val badgeShape = MaterialTheme.shapes.medium
+      Icon(
+        painter = painterResource(RamIcons.Filled.Map),
+        contentDescription = null,
+        modifier =
+          Modifier.size(56.dp)
+            .background(
+              color = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.72f),
+              shape = badgeShape,
+            )
+            .border(
+              width = 1.dp,
+              color = MaterialTheme.colorScheme.tertiary.copy(alpha = 0.45f),
+              shape = badgeShape,
+            )
+            .padding(15.dp),
+        tint = MaterialTheme.colorScheme.onTertiaryContainer,
+      )
+    },
+    modifier = Modifier.fillMaxWidth(),
+    accentColor = MaterialTheme.colorScheme.tertiary,
+  ) {
+    Text(
+      text = location.name,
+      style = MaterialTheme.typography.titleMedium,
+      maxLines = 1,
+      overflow = TextOverflow.Ellipsis,
+    )
+
+    if (location.type.isNotBlank()) {
+      MetadataTag(text = location.type)
+    }
+
+    if (location.dimension.isNotBlank()) {
+      Text(
+        text = location.dimension,
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+      )
+    }
   }
 }
 

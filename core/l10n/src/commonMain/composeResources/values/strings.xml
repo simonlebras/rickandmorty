@@ -27,6 +27,7 @@
 
     <string name="episode_list_title">Episodes</string>
     <string name="episode_list_empty">No episode available</string>
+    <string name="episode_code_fallback">EP</string>
 
     <string name="location_list_title">Locations</string>
     <string name="location_list_empty">No location available</string>

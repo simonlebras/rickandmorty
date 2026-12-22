@@ -1,17 +1,22 @@
 package app.rickandmorty.core.ui
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentWidth
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyItemScope
-import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyGridItemScope
+import androidx.compose.foundation.lazy.grid.LazyGridScope
+import androidx.compose.foundation.lazy.grid.LazyGridState
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.SnackbarHostState
@@ -26,6 +31,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.paging.LoadState
 import androidx.paging.compose.LazyPagingItems
@@ -44,15 +50,16 @@ public val LazyPagingItems<*>.isReady: Boolean
   get() = itemCount > 0 || loadState.refresh !is LoadState.Loading
 
 @Composable
-public fun <T : Any> PagedList(
+public fun <T : Any> PagedGrid(
   items: LazyPagingItems<T>,
   itemKey: (T) -> Any,
   modifier: Modifier = Modifier,
-  listState: LazyListState = rememberLazyListState(),
+  gridState: LazyGridState = rememberLazyGridState(),
+  columns: GridCells = GridCells.Adaptive(minSize = 300.dp),
   snackbarHostState: SnackbarHostState? = null,
   contentPadding: PaddingValues = PaddingValues(),
   empty: @Composable () -> Unit = {},
-  item: @Composable LazyItemScope.(T) -> Unit,
+  item: @Composable LazyGridItemScope.(T) -> Unit,
 ) {
   if (snackbarHostState != null) {
     RefreshErrorEffect(items = items, snackbarHostState = snackbarHostState)
@@ -89,10 +96,21 @@ public fun <T : Any> PagedList(
             empty()
           }
         } else {
-          LazyColumn(
-            state = listState,
+          val layoutDirection = LocalLayoutDirection.current
+          val gridPadding =
+            PaddingValues(
+              start = contentPadding.calculateStartPadding(layoutDirection) + 16.dp,
+              top = contentPadding.calculateTopPadding() + 12.dp,
+              end = contentPadding.calculateEndPadding(layoutDirection) + 16.dp,
+              bottom = contentPadding.calculateBottomPadding() + 12.dp,
+            )
+          LazyVerticalGrid(
+            columns = columns,
+            state = gridState,
             modifier = Modifier.fillMaxSize().consumeWindowInsets(contentPadding),
-            contentPadding = contentPadding,
+            contentPadding = gridPadding,
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
           ) {
             items(
               count = items.itemCount,
@@ -135,13 +153,16 @@ private fun RefreshErrorEffect(items: LazyPagingItems<*>, snackbarHostState: Sna
   }
 }
 
-private fun LazyListScope.appendLoadState(loadState: LoadState, onRetry: () -> Unit) {
+private fun LazyGridScope.appendLoadState(loadState: LoadState, onRetry: () -> Unit) {
   val itemModifier =
     Modifier.fillMaxWidth().wrapContentWidth(Alignment.CenterHorizontally).padding(16.dp)
   when (loadState) {
-    LoadState.Loading -> item(key = "append", contentType = "loader") { Loader(itemModifier) }
+    LoadState.Loading ->
+      item(key = "append", span = { GridItemSpan(maxLineSpan) }, contentType = "loader") {
+        Loader(itemModifier)
+      }
     is LoadState.Error ->
-      item(key = "append", contentType = "error") {
+      item(key = "append", span = { GridItemSpan(maxLineSpan) }, contentType = "error") {
         Error(
           text = stringResource(L10nRes.string.list_load_error),
           onRetry = onRetry,
