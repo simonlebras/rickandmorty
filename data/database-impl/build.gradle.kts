@@ -15,8 +15,6 @@ kotlin {
     namespace = "app.rickandmorty.data.database.impl"
 
     @Suppress("UnstableApiUsage") optimization { consumerKeepRules.files("consumer-rules.pro") }
-
-    lint { disable += "RestrictedApi" }
   }
 
   compilerOptions { optIn.add("org.mobilenativefoundation.store6.core.ExperimentalStoreApi") }
