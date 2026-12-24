@@ -1,5 +1,7 @@
 package app.rickandmorty.ui
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.material3.adaptive.layout.calculatePaneScaffoldDirective
@@ -13,8 +15,10 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.ui.NavDisplay
 import app.rickandmorty.core.designsystem.theme.LocalSharedTransitionScope
 import app.rickandmorty.core.ui.LocalHazeState
+import app.rickandmorty.core.ui.SpaceBackground
 import app.rickandmorty.core.ui.rememberExitAlwaysNavigationSuiteScrollBehavior
 import app.rickandmorty.core.ui.rememberNavigationSuiteSceneStrategy
+import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 
 @OptIn(ExperimentalMaterial3AdaptiveApi::class)
@@ -42,13 +46,19 @@ fun RamApp(
     )
 
   CompositionLocalProvider(LocalHazeState provides hazeState) {
-    NavDisplay(
-      entries = appState.currentEntries,
-      modifier = modifier,
-      sceneStrategies = [listDetailStrategy],
-      sceneDecoratorStrategies = [navigationSuiteStrategy],
-      sharedTransitionScope = LocalSharedTransitionScope.current,
-      onBack = onBack,
-    )
+    Box(modifier = modifier.fillMaxSize()) {
+      SpaceBackground(
+        modifier = Modifier.fillMaxSize().hazeSource(state = hazeState, zIndex = 0f),
+      )
+
+      NavDisplay(
+        entries = appState.currentEntries,
+        modifier = Modifier.fillMaxSize(),
+        sceneStrategies = [listDetailStrategy],
+        sceneDecoratorStrategies = [navigationSuiteStrategy],
+        sharedTransitionScope = LocalSharedTransitionScope.current,
+        onBack = onBack,
+      )
+    }
   }
 }

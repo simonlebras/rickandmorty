@@ -35,5 +35,18 @@ kotlin {
     androidMain {
       dependencies { implementation(libs.androidx.activity.compose) }
     }
+
+    val nonAndroidMain =
+      create("nonAndroidMain") {
+        dependsOn(commonMain.get())
+      }
+
+    jvmMain {
+      dependsOn(nonAndroidMain)
+    }
+
+    nativeMain {
+      dependsOn(nonAndroidMain)
+    }
   }
 }

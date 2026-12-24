@@ -60,11 +60,13 @@ public fun HazeScaffold(
     snackbarHost = snackbarHost,
     floatingActionButton = floatingActionButton,
     floatingActionButtonPosition = floatingActionButtonPosition,
-    containerColor = containerColor,
+    containerColor = Color.Transparent,
     contentColor = contentColor,
     contentWindowInsets = contentWindowInsets,
     content = { contentPadding ->
-      Box(modifier = Modifier.hazeSource(state = hazeState)) { content(contentPadding) }
+      Box(modifier = Modifier.hazeSource(state = hazeState, zIndex = 1f)) {
+        content(contentPadding)
+      }
     },
   )
 }
