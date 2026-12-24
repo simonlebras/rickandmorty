@@ -1,10 +1,15 @@
 package app.rickandmorty.ui.episode.list
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.Icon
-import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -13,20 +18,25 @@ import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
 import app.rickandmorty.core.designsystem.component.SettingsNavButton
 import app.rickandmorty.core.designsystem.icon.RamIcons
 import app.rickandmorty.core.l10n.resources.Res as L10nRes
+import app.rickandmorty.core.l10n.resources.episode_code_fallback
 import app.rickandmorty.core.l10n.resources.episode_list_empty
 import app.rickandmorty.core.l10n.resources.episode_list_title
 import app.rickandmorty.core.ui.Empty
+import app.rickandmorty.core.ui.GlassItem
 import app.rickandmorty.core.ui.HazeScaffold
-import app.rickandmorty.core.ui.PagedList
+import app.rickandmorty.core.ui.MetadataTag
+import app.rickandmorty.core.ui.PagedGrid
 import app.rickandmorty.core.ui.ReportDrawnWhen
 import app.rickandmorty.core.ui.isReady
 import app.rickandmorty.data.episode.Episode
@@ -60,12 +70,12 @@ internal fun EpisodeListContent(
   modifier: Modifier = Modifier,
   reselectEvents: Flow<Unit> = emptyFlow(),
 ) {
-  val listState = rememberLazyListState()
+  val gridState = rememberLazyGridState()
   val snackbarHostState = remember { SnackbarHostState() }
   val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
 
-  LaunchedEffect(reselectEvents, listState) {
-    reselectEvents.collect { listState.animateScrollToItem(0) }
+  LaunchedEffect(reselectEvents, gridState) {
+    reselectEvents.collect { gridState.animateScrollToItem(0) }
   }
 
   HazeScaffold(
@@ -78,11 +88,11 @@ internal fun EpisodeListContent(
     },
     snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
   ) { contentPadding ->
-    PagedList(
+    PagedGrid(
       items = episodes,
       itemKey = Episode::id,
       modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
-      listState = listState,
+      gridState = gridState,
       snackbarHostState = snackbarHostState,
       contentPadding = contentPadding,
       empty = {
@@ -105,8 +115,51 @@ internal fun EpisodeListContent(
 
 @Composable
 private fun EpisodeItem(episode: Episode) {
-  ListItem(supportingContent = { Text(text = episode.episode) }) {
-    Text(text = episode.name)
+  GlassItem(
+    leadingContent = {
+      val badgeShape = MaterialTheme.shapes.medium
+      val contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+      Column(
+        modifier =
+          Modifier.size(64.dp)
+            .background(
+              color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.72f),
+              shape = badgeShape,
+            )
+            .border(
+              width = 1.dp,
+              color = MaterialTheme.colorScheme.primary.copy(alpha = 0.45f),
+              shape = badgeShape,
+            ),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+      ) {
+        Text(
+          text = episode.seasonCode ?: stringResource(L10nRes.string.episode_code_fallback),
+          style = MaterialTheme.typography.labelMedium,
+          color = contentColor,
+        )
+
+        Text(
+          text = episode.episodeCode,
+          style = MaterialTheme.typography.titleMedium,
+          color = contentColor,
+        )
+      }
+    },
+    modifier = Modifier.fillMaxWidth(),
+    accentColor = MaterialTheme.colorScheme.secondary,
+  ) {
+    Text(
+      text = episode.name,
+      style = MaterialTheme.typography.titleMedium,
+      maxLines = 2,
+      overflow = TextOverflow.Ellipsis,
+    )
+
+    if (episode.airDate.isNotBlank()) {
+      MetadataTag(text = episode.airDate)
+    }
   }
 }
 
