@@ -10,6 +10,7 @@ internal fun Lint.configureLint() {
     [
       "AndroidGradlePluginVersion",
       "GradleDependency",
+      "GradleVersion",
       "Instantiatable",
       "ObsoleteLintCustomCheck",
       "OldTargetApi",
