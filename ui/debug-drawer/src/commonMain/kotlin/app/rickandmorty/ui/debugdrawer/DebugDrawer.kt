@@ -2,14 +2,15 @@ package app.rickandmorty.ui.debugdrawer
 
 import androidx.compose.animation.ExperimentalLookaheadAnimationVisualDebugApi
 import androidx.compose.animation.LookaheadAnimationVisualDebugging
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentSize
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalDrawerSheet
 import androidx.compose.material3.ModalNavigationDrawer
@@ -17,10 +18,9 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.LayoutDirection
@@ -39,6 +39,7 @@ import app.rickandmorty.core.l10n.resources.debug_package_title
 import app.rickandmorty.core.l10n.resources.debug_title
 import app.rickandmorty.core.l10n.resources.debug_ui_debugging_title
 import app.rickandmorty.core.l10n.resources.debug_version_title
+import app.rickandmorty.core.ui.GlassCard
 import app.rickandmorty.data.debug.DebugSettings
 import com.tunjid.mutator.compose.produceStateWithLifecycle
 import dev.zacsweers.metrox.viewmodel.metroViewModel
@@ -118,11 +119,14 @@ private fun DebugDrawerSheet(
   onLookaheadDebuggingEnabledChange: (Boolean) -> Unit,
   onClearImageCache: () -> Unit,
 ) {
-  ModalDrawerSheet {
+  val colorScheme = MaterialTheme.colorScheme
+  ModalDrawerSheet(
+    drawerContainerColor = colorScheme.surfaceContainerLow,
+  ) {
     Text(
       text = stringResource(L10nRes.string.debug_title),
       style = MaterialTheme.typography.titleLarge,
-      modifier = Modifier.padding(16.dp).semantics { heading() },
+      modifier = Modifier.padding(horizontal = 20.dp, vertical = 16.dp).semantics { heading() },
     )
 
     when (val debugSettings = uiState.debugSettings) {
@@ -131,84 +135,79 @@ private fun DebugDrawerSheet(
       }
 
       else -> {
-        LazyColumn {
-          buildInformation(
+        Column(
+          modifier =
+            Modifier.verticalScroll(rememberScrollState())
+              .padding(horizontal = 16.dp, vertical = 8.dp),
+          verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+          BuildInformationCard(
             versionName = uiState.versionName,
             versionCode = uiState.versionCode,
             packageName = uiState.packageName,
+            accentColor = colorScheme.primary,
           )
 
-          uiDebugging(
+          UiDebuggingCard(
             settings = debugSettings,
+            accentColor = colorScheme.secondary,
             onKeylineOverlayEnabledChange = onKeylineOverlayEnabledChange,
             onLookaheadDebuggingEnabledChange = onLookaheadDebuggingEnabledChange,
           )
 
-          images(onClearImageCache = onClearImageCache)
+          ImagesCard(
+            accentColor = colorScheme.tertiary,
+            onClearImageCache = onClearImageCache,
+          )
         }
       }
     }
   }
 }
 
-private fun LazyListScope.buildInformation(
+@Composable
+private fun BuildInformationCard(
   versionName: String,
   versionCode: Long,
   packageName: String,
+  accentColor: Color,
 ) {
-  item(
-    key = DebugDrawerItem.BuildInformationHeader,
-    contentType = DebugDrawerContentType.Header,
-  ) {
+  GlassCard(modifier = Modifier.fillMaxWidth(), accentColor = accentColor) {
     SettingsHeader(text = stringResource(L10nRes.string.debug_build_information_title))
-  }
 
-  item(key = DebugDrawerItem.Version, contentType = DebugDrawerContentType.ListItem) {
     SettingsItem(supportingContent = { Text(text = "$versionName ($versionCode)") }) {
       Text(text = stringResource(L10nRes.string.debug_version_title))
     }
-  }
 
-  item(key = DebugDrawerItem.Package, contentType = DebugDrawerContentType.ListItem) {
     SettingsItem(supportingContent = { Text(text = packageName) }) {
       Text(text = stringResource(L10nRes.string.debug_package_title))
     }
   }
 }
 
-private fun LazyListScope.uiDebugging(
+@Composable
+private fun UiDebuggingCard(
   settings: DebugSettings,
+  accentColor: Color,
   onKeylineOverlayEnabledChange: (Boolean) -> Unit,
   onLookaheadDebuggingEnabledChange: (Boolean) -> Unit,
 ) {
-  item(key = DebugDrawerItem.UiDebuggingHeader, contentType = DebugDrawerContentType.Header) {
+  GlassCard(modifier = Modifier.fillMaxWidth(), accentColor = accentColor) {
     SettingsHeader(text = stringResource(L10nRes.string.debug_ui_debugging_title))
-  }
 
-  item(key = DebugDrawerItem.KeylineOverlay, contentType = DebugDrawerContentType.ListItem) {
     SettingsItem(
-      modifier =
-        Modifier.toggleable(
-          value = settings.keylineOverlayEnabled,
-          role = Role.Switch,
-          onValueChange = onKeylineOverlayEnabledChange,
-        ),
+      checked = settings.keylineOverlayEnabled,
+      onCheckedChange = onKeylineOverlayEnabledChange,
       trailingContent = {
         Switch(checked = settings.keylineOverlayEnabled, onCheckedChange = null)
       },
     ) {
       Text(text = stringResource(L10nRes.string.debug_keyline_overlay_title))
     }
-  }
 
-  item(key = DebugDrawerItem.LookaheadDebugging, contentType = DebugDrawerContentType.ListItem) {
     SettingsItem(
-      modifier =
-        Modifier.toggleable(
-          value = settings.lookaheadDebuggingEnabled,
-          role = Role.Switch,
-          onValueChange = onLookaheadDebuggingEnabledChange,
-        ),
+      checked = settings.lookaheadDebuggingEnabled,
+      onCheckedChange = onLookaheadDebuggingEnabledChange,
       trailingContent = {
         Switch(checked = settings.lookaheadDebuggingEnabled, onCheckedChange = null)
       },
@@ -218,18 +217,17 @@ private fun LazyListScope.uiDebugging(
   }
 }
 
-private fun LazyListScope.images(onClearImageCache: () -> Unit) {
-  item(key = DebugDrawerItem.ImagesHeader, contentType = DebugDrawerContentType.Header) {
+@Composable
+private fun ImagesCard(
+  accentColor: Color,
+  onClearImageCache: () -> Unit,
+) {
+  GlassCard(modifier = Modifier.fillMaxWidth(), accentColor = accentColor) {
     SettingsHeader(text = stringResource(L10nRes.string.debug_images_title))
-  }
 
-  item(key = DebugDrawerItem.ClearImageCache, contentType = DebugDrawerContentType.ListItem) {
     SettingsItem(
-      modifier =
-        Modifier.clickable(
-          onClickLabel = stringResource(L10nRes.string.debug_clear_image_cache_tap_action),
-          onClick = onClearImageCache,
-        ),
+      onClick = onClearImageCache,
+      onClickLabel = stringResource(L10nRes.string.debug_clear_image_cache_tap_action),
     ) {
       Text(text = stringResource(L10nRes.string.debug_clear_image_cache_title))
     }
