@@ -31,6 +31,52 @@ public fun GlassCard(
   }
 }
 
+@Composable
+public fun GlassCard(
+  onClick: () -> Unit,
+  modifier: Modifier = Modifier,
+  enabled: Boolean = true,
+  accentColor: Color = MaterialTheme.colorScheme.primary,
+  content: @Composable ColumnScope.() -> Unit,
+) {
+  val (containerColor, border) = rememberGlassCardStyle(accentColor = accentColor)
+  Surface(
+    onClick = onClick,
+    modifier = modifier,
+    enabled = enabled,
+    shape = MaterialTheme.shapes.large,
+    color = containerColor,
+    contentColor = MaterialTheme.colorScheme.onSurface,
+    border = border,
+  ) {
+    Column(content = content)
+  }
+}
+
+@Composable
+public fun GlassCard(
+  selected: Boolean,
+  onClick: () -> Unit,
+  modifier: Modifier = Modifier,
+  enabled: Boolean = true,
+  accentColor: Color = MaterialTheme.colorScheme.primary,
+  content: @Composable ColumnScope.() -> Unit,
+) {
+  val (containerColor, border) = rememberGlassCardStyle(accentColor = accentColor)
+  Surface(
+    selected = selected,
+    onClick = onClick,
+    modifier = modifier,
+    enabled = enabled,
+    shape = MaterialTheme.shapes.large,
+    color = containerColor,
+    contentColor = MaterialTheme.colorScheme.onSurface,
+    border = border,
+  ) {
+    Column(content = content)
+  }
+}
+
 private data class GlassCardStyle(
   val containerColor: Color,
   val border: BorderStroke,

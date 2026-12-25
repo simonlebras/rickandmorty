@@ -22,7 +22,8 @@ public fun SettingsHeader(text: String, modifier: Modifier = Modifier) {
       modifier
         .semantics { heading() }
         .defaultMinSize(minHeight = 32.dp)
-        .padding(start = 16.dp, top = 8.dp, end = 24.dp, bottom = 8.dp),
-    style = MaterialTheme.typography.titleSmall,
+        .padding(start = 16.dp, top = 12.dp, end = 24.dp, bottom = 6.dp),
+    color = MaterialTheme.colorScheme.primary,
+    style = MaterialTheme.typography.labelLarge,
   )
 }
