@@ -15,14 +15,14 @@ import kotlinx.serialization.KSerializer
 
 @BindingContainer
 @ContributesTo(UiScope::class)
-internal object LocationNavigationBindings {
+public object LocationNavigationBindings {
   @Provides
   @IntoMap
   @NavKeySerializerKey(LocationListNavKey::class)
-  fun provideSerializer(): KSerializer<out NavKey> = LocationListNavKey.serializer()
+  public fun provideSerializer(): KSerializer<out NavKey> = LocationListNavKey.serializer()
 
   @Provides
   @IntoSet
-  fun provideDeepLinkMatcher(config: DeepLinkConfig): NavDeepLinkMatcher =
+  public fun provideDeepLinkMatcher(config: DeepLinkConfig): NavDeepLinkMatcher =
     config.matcher(path = "locations", serializer = LocationListNavKey.serializer())
 }

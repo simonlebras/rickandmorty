@@ -15,6 +15,8 @@ kotlin {
 
     api(project(":data:character-api"))
 
+    api(project(":ui:character-api"))
+
     api(libs.androidx.lifecycle.viewmodel)
 
     implementation(project(":core:design-system"))
@@ -22,7 +24,6 @@ kotlin {
     implementation(project(":core:ui"))
     implementation(project(":core:ui-tooling-preview"))
 
-    implementation(project(":ui:character-api"))
     implementation(project(":ui:settings-api"))
 
     implementation(libs.androidx.lifecycle.runtime.compose)

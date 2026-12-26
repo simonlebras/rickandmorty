@@ -11,21 +11,22 @@ import kotlinx.serialization.KSerializer
 
 @BindingContainer
 @ContributesTo(UiScope::class)
-internal object SettingsNavigationBindings {
+public object SettingsNavigationBindings {
   @Provides
   @IntoMap
   @NavKeySerializerKey(MainSettingsNavKey::class)
-  fun provideMainSettingsSerializer(): KSerializer<out NavKey> = MainSettingsNavKey.serializer()
+  public fun provideMainSettingsSerializer(): KSerializer<out NavKey> =
+    MainSettingsNavKey.serializer()
 
   @Provides
   @IntoMap
   @NavKeySerializerKey(LanguageSettingsNavKey::class)
-  fun provideLanguageSettingsSerializer(): KSerializer<out NavKey> =
+  public fun provideLanguageSettingsSerializer(): KSerializer<out NavKey> =
     LanguageSettingsNavKey.serializer()
 
   @Provides
   @IntoMap
   @NavKeySerializerKey(LicenseSettingsNavKey::class)
-  fun provideLicenseSettingsSerializer(): KSerializer<out NavKey> =
+  public fun provideLicenseSettingsSerializer(): KSerializer<out NavKey> =
     LicenseSettingsNavKey.serializer()
 }

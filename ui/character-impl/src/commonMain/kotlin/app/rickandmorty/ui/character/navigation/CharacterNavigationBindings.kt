@@ -15,14 +15,14 @@ import kotlinx.serialization.KSerializer
 
 @BindingContainer
 @ContributesTo(UiScope::class)
-internal object CharacterNavigationBindings {
+public object CharacterNavigationBindings {
   @Provides
   @IntoMap
   @NavKeySerializerKey(CharacterListNavKey::class)
-  fun provideSerializer(): KSerializer<out NavKey> = CharacterListNavKey.serializer()
+  public fun provideSerializer(): KSerializer<out NavKey> = CharacterListNavKey.serializer()
 
   @Provides
   @IntoSet
-  fun provideDeepLinkMatcher(config: DeepLinkConfig): NavDeepLinkMatcher =
+  public fun provideDeepLinkMatcher(config: DeepLinkConfig): NavDeepLinkMatcher =
     config.matcher(path = "characters", serializer = CharacterListNavKey.serializer())
 }

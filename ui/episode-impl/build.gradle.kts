@@ -15,13 +15,14 @@ kotlin {
 
     api(project(":data:episode-api"))
 
+    api(project(":ui:episode-api"))
+
     api(libs.androidx.lifecycle.viewmodel)
 
     implementation(project(":core:design-system"))
     implementation(project(":core:l10n"))
     implementation(project(":core:ui"))
 
-    implementation(project(":ui:episode-api"))
     implementation(project(":ui:settings-api"))
 
     implementation(libs.androidx.lifecycle.runtime.compose)
