@@ -25,6 +25,7 @@ kotlin {
 
     implementation(project(":core:design-system"))
     implementation(project(":core:l10n"))
+    implementation(project(":core:ui"))
 
     implementation(libs.jetbrains.compose.animation)
     implementation(libs.jetbrains.compose.material3)
