@@ -1,0 +1,16 @@
+package app.rickandmorty.gradle.settings
+
+import xdl.gradle.bootstrap
+
+record CompileSdk {
+  release: Int
+  minorApiLevel: Int?
+}
+
+extension AndroidSettings for Settings {
+  android {
+    compileSdk: CompileSdk
+    minSdk: Int
+    targetSdk: Int
+  }
+}
