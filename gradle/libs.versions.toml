@@ -33,6 +33,8 @@ firebase-bom = "35.3.0"
 firebase-crashlytics-plugin = "3.0.8"
 firebase-perf-plugin = "2.0.2"
 googleservices = "4.6.0"
+gradle-commoncustomuserdata = "2.8.1"
+gradle-develocity = "4.6.2"
 haze = "2.3.0"
 jetbrains-compose = "1.14.0-alpha01"
 jetbrains-compose-material3-adaptive = "1.4.0-alpha01"
@@ -209,6 +211,7 @@ android-application = { id = "com.android.application", version.ref = "android-p
 android-library = { id = "com.android.library", version.ref = "android-plugin" }
 android-lint = { id = "com.android.lint", version.ref = "android-plugin" }
 android-multiplatformlibrary = { id = "com.android.kotlin.multiplatform.library", version.ref = "android-plugin" }
+android-settings = { id = "com.android.settings", version.ref = "android-plugin" }
 android-test = { id = "com.android.test", version.ref = "android-plugin" }
 androidx-baselineprofile = { id = "androidx.baselineprofile", version.ref = "androidx-benchmark" }
 androidx-room = { id = "androidx.room3", version.ref = "androidx-room" }
@@ -218,6 +221,8 @@ dependencyanalysis = { id = "com.autonomousapps.dependency-analysis", version.re
 firebase-crashlytics = { id = "com.google.firebase.crashlytics", version.ref = "firebase-crashlytics-plugin" }
 firebase-perf = { id = "com.google.firebase.firebase-perf", version.ref = "firebase-perf-plugin" }
 googleservices = { id = "com.google.gms.google-services", version.ref = "googleservices" }
+gradle-commoncustomuserdata = { id = "com.gradle.common-custom-user-data-gradle-plugin", version.ref = "gradle-commoncustomuserdata" }
+gradle-develocity = { id = "com.gradle.develocity", version.ref = "gradle-develocity" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 kotlin-sam = { id = "org.jetbrains.kotlin.plugin.sam.with.receiver", version.ref = "kotlin" }

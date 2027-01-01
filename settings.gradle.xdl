@@ -1,0 +1,109 @@
+settings {
+  rootProject {
+    name "rickandmorty"
+  }
+
+  pluginManagement {
+    includedBuilds [
+      "build-logic",
+    ]
+    repositories [
+      "https://dl.google.com/dl/android/maven2",
+      :mavenCentral,
+      :gradlePluginPortal,
+    ]
+  }
+
+  plugins [
+    { id "app.rickandmorty.settings" },
+  ]
+
+  dependencyResolutionManagement {
+    repositories [
+      :mavenCentral,
+    ]
+    google {
+      includeGroupAndSubgroups [
+        "androidx",
+        "com.android",
+        "com.google",
+      ]
+    }
+    repositoriesPolicy {
+      mode :failOnProjectRepos
+    }
+  }
+
+  android {
+    compileSdk {
+      release 37
+      minorApiLevel 2
+    }
+    minSdk 33
+    targetSdk 37
+  }
+
+  develocity {
+    buildScan {
+      termsOfUseUrl "https://gradle.com/help/legal-terms-of-use"
+      termsOfUseAgree "yes"
+      publishing :onCi
+    }
+  }
+
+  include [
+    "app",
+    "baseline-profile",
+    "core:app-info",
+    "core:base",
+    "core:coil",
+    "core:coil-logger",
+    "core:compose-diagnostic",
+    "core:coroutines",
+    "core:crashlytics",
+    "core:datastore",
+    "core:design-system",
+    "core:filesystem",
+    "core:json",
+    "core:ktor",
+    "core:l10n",
+    "core:logger-crashlytics",
+    "core:logger-debug",
+    "core:metro-common",
+    "core:navigation",
+    "core:process-lifecycle",
+    "core:resources-app",
+    "core:root-content",
+    "core:startup",
+    "core:strict-mode",
+    "core:ui",
+    "core:ui-tooling-preview",
+    "data:character-api",
+    "data:character-impl",
+    "data:database-api",
+    "data:database-impl",
+    "data:debug-api",
+    "data:debug-impl",
+    "data:episode-api",
+    "data:episode-impl",
+    "data:license-api",
+    "data:license-impl",
+    "data:locale-api",
+    "data:locale-impl",
+    "data:location-api",
+    "data:location-impl",
+    "data:rest",
+    "data:store",
+    "data:theme-api",
+    "data:theme-impl",
+    "ui:character-api",
+    "ui:character-impl",
+    "ui:debug-drawer",
+    "ui:episode-api",
+    "ui:episode-impl",
+    "ui:location-api",
+    "ui:location-impl",
+    "ui:settings-api",
+    "ui:settings-impl",
+  ]
+}

@@ -1,0 +1,19 @@
+package app.rickandmorty.gradle.settings
+
+import xdl.gradle.bootstrap
+
+type TermsOfUseAgreement = String where it in ["yes"]
+
+type BuildScanPublishing = Symbol where it in [:always, :onCi, :never]
+
+record BuildScan {
+  termsOfUseUrl: String
+  termsOfUseAgree: TermsOfUseAgreement
+  publishing: BuildScanPublishing
+}
+
+extension DevelocitySettings for Settings {
+  develocity {
+    buildScan: BuildScan
+  }
+}

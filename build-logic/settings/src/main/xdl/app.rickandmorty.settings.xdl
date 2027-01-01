@@ -1,0 +1,18 @@
+plugin {
+  displayName "Rick and Morty settings"
+
+  description "Declarative settings extensions for Android SDK levels, Develocity, and dependency repositories."
+
+  plugins [
+    "com.android.settings",
+    "com.gradle.common-custom-user-data-gradle-plugin",
+    "com.gradle.develocity",
+  ]
+
+  reactions [
+    :app.rickandmorty.gradle.settings.AndroidSettingsReaction,
+    :app.rickandmorty.gradle.settings.DevelocitySettingsReaction,
+    :app.rickandmorty.gradle.settings.GoogleRepositoryReaction,
+    :app.rickandmorty.gradle.settings.RepositoriesPolicyReaction,
+  ]
+}

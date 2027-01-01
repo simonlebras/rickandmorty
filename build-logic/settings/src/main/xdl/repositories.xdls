@@ -1,0 +1,17 @@
+package app.rickandmorty.gradle.settings
+
+import xdl.gradle.bootstrap
+
+extension GoogleRepository for DependencyResolutionManagement {
+  google {
+    includeGroupAndSubgroups: [String]
+  }
+}
+
+type RepositoriesModeOption = Symbol where it in [:preferProject, :preferSettings, :failOnProjectRepos]
+
+extension RepositoriesPolicy for DependencyResolutionManagement {
+  repositoriesPolicy {
+    mode: RepositoriesModeOption
+  }
+}
