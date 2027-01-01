@@ -1,0 +1,12 @@
+kmpLibrary {
+  metro {}
+
+  dependencies {
+    api [
+      ":core:startup",
+    ]
+    implementation [
+      :kermit,
+    ]
+  }
+}

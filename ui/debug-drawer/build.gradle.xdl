@@ -1,0 +1,29 @@
+kmpLibrary {
+  android {
+    namespace "app.rickandmorty.ui.debugdrawer"
+  }
+  compose {}
+  metro {}
+  snapshottable {}
+
+  dependencies {
+    api [
+      ":core:app-info",
+      ":core:coroutines",
+      ":core:metro-common",
+      ":core:root-content",
+      ":data:debug-api",
+      :coil-core,
+      :mutator-coroutines,
+    ]
+    implementation [
+      ":core:design-system",
+      ":core:l10n",
+      ":core:ui",
+      :jetbrains-compose-animation,
+      :jetbrains-compose-material3,
+      :metrox-viewmodel-compose,
+      :mutator-compose,
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+plugin {
+  displayName "Rick and Morty project"
+
+  description "Declarative project roots and extensions for KMP, Android, Compose, Metro, Room, and Firebase."
+
+  reactions [
+    :app.rickandmorty.gradle.project.AboutLibrariesReaction,
+    :app.rickandmorty.gradle.project.AndroidAppReaction,
+    :app.rickandmorty.gradle.project.AndroidLibraryReaction,
+    :app.rickandmorty.gradle.project.AndroidTestReaction,
+    :app.rickandmorty.gradle.project.AppBaselineProfileReaction,
+    :app.rickandmorty.gradle.project.BuildHealthReaction,
+    :app.rickandmorty.gradle.project.ComposeReaction,
+    :app.rickandmorty.gradle.project.ComposeResourcesReaction,
+    :app.rickandmorty.gradle.project.FirebaseReaction,
+    :app.rickandmorty.gradle.project.KmpAndroidReaction,
+    :app.rickandmorty.gradle.project.KmpLibraryReaction,
+    :app.rickandmorty.gradle.project.MetroReaction,
+    :app.rickandmorty.gradle.project.RoomReaction,
+    :app.rickandmorty.gradle.project.SerializationReaction,
+    :app.rickandmorty.gradle.project.SnapshottableReaction,
+    :app.rickandmorty.gradle.project.TestBaselineProfileReaction,
+  ]
+}

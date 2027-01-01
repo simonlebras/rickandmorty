@@ -15,6 +15,7 @@ settings {
   }
 
   plugins [
+    { id "app.rickandmorty.project" },
     { id "app.rickandmorty.settings" },
   ]
 
@@ -43,11 +44,11 @@ settings {
     targetSdk 37
   }
 
+  buildHealth {}
+
   develocity {
     buildScan {
-      termsOfUseUrl "https://gradle.com/help/legal-terms-of-use"
       termsOfUseAgree "yes"
-      publishing :onCi
     }
   }
 

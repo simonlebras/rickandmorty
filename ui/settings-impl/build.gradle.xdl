@@ -1,0 +1,31 @@
+kmpLibrary {
+  android {
+    namespace "app.rickandmorty.ui.settings"
+  }
+  compose {}
+  metro {}
+  snapshottable {}
+
+  dependencies {
+    api [
+      ":core:app-info",
+      ":core:metro-common",
+      ":core:navigation",
+      ":data:license-api",
+      ":data:locale-api",
+      ":data:theme-api",
+      ":ui:settings-api",
+      :mutator-coroutines,
+    ]
+    implementation [
+      ":core:coroutines",
+      ":core:design-system",
+      ":core:l10n",
+      ":core:ui",
+      :androidx-lifecycle-runtime-compose,
+      :jetbrains-compose-material3-adaptive-navigation3,
+      :metrox-viewmodel-compose,
+      :mutator-compose,
+    ]
+  }
+}

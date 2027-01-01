@@ -1,0 +1,13 @@
+kmpLibrary {
+  metro {}
+  serialization {}
+
+  dependencies {
+    api [
+      ":core:coroutines",
+      ":core:datastore",
+      ":data:debug-api",
+      :kotlinx-serialization-protobuf,
+    ]
+  }
+}

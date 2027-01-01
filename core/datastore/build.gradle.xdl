@@ -1,0 +1,22 @@
+kmpLibrary {
+  android {
+    namespace "app.rickandmorty.core.datastore"
+    dependencies {
+      api [
+        ":core:metro-common",
+      ]
+    }
+  }
+  metro {}
+
+  dependencies {
+    api [
+      :androidx-datastore-core,
+      :androidx-datastore-core-okio,
+      :okio,
+    ]
+    implementation [
+      :kotlinx-serialization-protobuf,
+    ]
+  }
+}

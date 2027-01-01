@@ -1,0 +1,10 @@
+kmpLibrary {
+  compose {}
+  metro {}
+
+  dependencies {
+    api [
+      :androidx-compose-runtime,
+    ]
+  }
+}

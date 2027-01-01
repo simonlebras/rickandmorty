@@ -1,0 +1,9 @@
+kmpLibrary {
+  metro {}
+
+  dependencies {
+    api [
+      :okio,
+    ]
+  }
+}

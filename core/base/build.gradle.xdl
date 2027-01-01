@@ -1,0 +1,5 @@
+kmpLibrary {
+  android {
+    namespace "app.rickandmorty.core.base"
+  }
+}

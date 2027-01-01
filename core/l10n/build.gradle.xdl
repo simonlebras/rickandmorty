@@ -1,0 +1,17 @@
+kmpLibrary {
+  compose {
+    resources {
+      packageOfResClass "app.rickandmorty.core.l10n.resources"
+      publicResClass true
+    }
+  }
+
+  dependencies {
+    api [
+      :jetbrains-compose-resources,
+    ]
+    implementation [
+      :androidx-compose-runtime,
+    ]
+  }
+}

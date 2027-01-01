@@ -1,0 +1,21 @@
+kmpLibrary {
+  android {
+    namespace "app.rickandmorty.data.locale"
+    dependencies {
+      api [
+        ":core:metro-common",
+      ]
+      implementation [
+        :androidx-appcompat,
+      ]
+    }
+  }
+  metro {}
+
+  dependencies {
+    api [
+      ":core:coroutines",
+      ":data:locale-api",
+    ]
+  }
+}

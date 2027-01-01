@@ -1,0 +1,19 @@
+androidTest {
+  namespace "app.rickandmorty.baselineprofile"
+  targetProjectPath ":app"
+
+  baselineProfile {
+    managedDevices [
+      "pixel6api33aospatd",
+    ]
+  }
+
+  dependencies {
+    implementation [
+      :androidx-benchmark-macro,
+      :androidx-test-junit,
+      :androidx-test-runner,
+      :kotlin-test-junit,
+    ]
+  }
+}

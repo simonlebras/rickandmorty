@@ -1,0 +1,12 @@
+kmpLibrary {
+  dependencies {
+    api [
+      :androidx-compose-runtime-annotation,
+      :androidx-paging-common,
+      :kotlinx-coroutines-core,
+    ]
+    implementation [
+      ":core:base",
+    ]
+  }
+}

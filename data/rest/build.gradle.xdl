@@ -1,0 +1,16 @@
+kmpLibrary {
+  metro {}
+  serialization {}
+
+  dependencies {
+    api [
+      ":core:ktor",
+      :kotlinx-serialization-json,
+      :ktor-client-core,
+    ]
+    implementation [
+      :ktor-client-contentnegotiation,
+      :ktor-serialization-kotlinx-json,
+    ]
+  }
+}

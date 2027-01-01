@@ -1,0 +1,30 @@
+kmpLibrary {
+  android {
+    namespace "app.rickandmorty.core.ui"
+    dependencies {
+      implementation [
+        :androidx-activity-compose,
+      ]
+    }
+  }
+  compose {}
+
+  dependencies {
+    api [
+      ":data:character-api",
+      :androidx-navigation3-runtime,
+      :androidx-paging-compose,
+      :haze,
+      :jetbrains-compose-material3-adaptivenavigationsuite,
+      :jetbrains-navigation3-ui,
+      :kotlinx-collectionsimmutable,
+    ]
+    implementation [
+      ":core:design-system",
+      ":core:l10n",
+      :androidx-paging-common,
+      :haze-glass,
+      :jetbrains-compose-material3-adaptive-navigation3,
+    ]
+  }
+}

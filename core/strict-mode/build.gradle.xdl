@@ -1,0 +1,15 @@
+kmpLibrary {
+  android {
+    namespace "app.rickandmorty.core.strictmode"
+    dependencies {
+      api [
+        ":core:startup",
+      ]
+      implementation [
+        ":core:base",
+        :kermit,
+      ]
+    }
+  }
+  metro {}
+}

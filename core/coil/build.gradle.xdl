@@ -1,0 +1,21 @@
+kmpLibrary {
+  android {
+    namespace "app.rickandmorty.core.coil"
+    dependencies {
+      api [
+        ":core:metro-common",
+      ]
+    }
+  }
+  metro {}
+
+  dependencies {
+    api [
+      ":core:ktor",
+      :coil-core,
+    ]
+    implementation [
+      :coil-network-ktor3,
+    ]
+  }
+}

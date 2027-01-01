@@ -1,0 +1,22 @@
+package app.rickandmorty.gradle.project
+
+root KmpLibrary with KotlinProject {
+  kmpLibrary {
+    optIn: [String]?
+    dependencies: Dependencies?
+    sourceSets: [SourceSetName: KmpSourceSet]?
+  }
+}
+
+extension KmpAndroid for KmpLibrary {
+  android {
+    namespace: String
+    androidResources: Bool = false
+    consumerKeepRules: [String]?
+    dependencies: Dependencies?
+  }
+}
+
+extension Room for KmpLibrary {
+  room {}
+}

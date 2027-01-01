@@ -1,0 +1,29 @@
+kmpLibrary {
+  android {
+    namespace "app.rickandmorty.ui.location"
+  }
+  compose {}
+  metro {}
+
+  dependencies {
+    api [
+      ":core:metro-common",
+      ":core:navigation",
+      ":data:location-api",
+      ":ui:location-api",
+      :androidx-lifecycle-viewmodel,
+    ]
+    implementation [
+      ":core:design-system",
+      ":core:l10n",
+      ":core:ui",
+      ":ui:settings-api",
+      :androidx-lifecycle-runtime-compose,
+      :androidx-paging-common,
+      :androidx-paging-compose,
+      :jetbrains-compose-material3-adaptive-navigation3,
+      :kotlinx-coroutines-core,
+      :metrox-viewmodel-compose,
+    ]
+  }
+}
