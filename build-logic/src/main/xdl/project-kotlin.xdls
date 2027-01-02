@@ -1,0 +1,32 @@
+package app.rickandmorty.gradle.project
+
+trait KotlinProject
+
+extension Metro for KotlinProject {
+  metro {}
+}
+
+extension Serialization for KotlinProject {
+  serialization {}
+}
+
+extension Compose for KotlinProject {
+  compose {}
+}
+
+extension ComposeResources for Compose {
+  resources {
+    packageOfResClass: String
+    publicResClass: Bool = false
+  }
+}
+
+extension Snapshottable for KotlinProject {
+  snapshottable {}
+}
+
+extension BuildHealth for KotlinProject {
+  buildHealth {
+    excludeUnused: [DependencyNotation]?
+  }
+}

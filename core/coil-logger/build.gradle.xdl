@@ -1,0 +1,13 @@
+kmpLibrary {
+  metro {}
+
+  dependencies {
+    api [
+      :coil-core,
+    ]
+    implementation [
+      :kermit,
+      :kermit-coil,
+    ]
+  }
+}

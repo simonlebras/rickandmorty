@@ -58,8 +58,7 @@ jobs:
 
       - name: Run checks
         run: |
-          ./gradlew :build-logic:convention:check \
-          :build-logic:settings:check \
+          ./gradlew :build-logic:check \
           buildHealth \
           test \
           :app:checkReleaseBadging \

@@ -1,0 +1,13 @@
+kmpLibrary {
+  metro {}
+
+  dependencies {
+    api [
+      ":core:coroutines",
+      ":data:license-api",
+    ]
+    implementation [
+      :aboutlibraries-core,
+    ]
+  }
+}

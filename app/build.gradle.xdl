@@ -1,0 +1,98 @@
+androidApp {
+  namespace "app.rickandmorty"
+  applicationId "app.rickandmorty"
+  versionCode 1
+  versionName "1.0"
+
+  aboutLibraries {}
+  baselineProfile {
+    producer ":baseline-profile"
+  }
+  compose {}
+  firebase {}
+  metro {}
+  snapshottable {}
+
+  dependencies {
+    implementation [
+      ":core:base",
+      ":core:coil",
+      ":core:coroutines",
+      ":core:design-system",
+      ":core:filesystem",
+      ":core:json",
+      ":core:ktor",
+      ":core:l10n",
+      ":core:process-lifecycle",
+      ":core:resources-app",
+      ":core:root-content",
+      ":core:startup",
+      ":core:ui",
+      ":data:character-impl",
+      ":data:database-impl",
+      ":data:episode-impl",
+      ":data:license-impl",
+      ":data:locale-impl",
+      ":data:location-impl",
+      ":data:rest",
+      ":data:theme-impl",
+      ":ui:character-api",
+      ":ui:character-impl",
+      ":ui:episode-api",
+      ":ui:episode-impl",
+      ":ui:location-api",
+      ":ui:location-impl",
+      ":ui:settings-impl",
+      :androidx-activity-compose,
+      :androidx-appcompat,
+      :androidx-browser,
+      :androidx-core-splashscreen,
+      :androidx-lifecycle-runtime-compose,
+      :coil,
+      :jetbrains-compose-material3-adaptive-navigation3,
+      :jetbrains-compose-material3-adaptivenavigationsuite,
+      :jetbrains-compose-resources,
+      :jetbrains-navigation3-ui,
+      :kotlinx-collectionsimmutable,
+      :metrox-android,
+      :metrox-viewmodel-compose,
+      :mutator-core,
+      :mutator-coroutines,
+    ]
+    debugImplementation [
+      ":core:coil-logger",
+      ":core:logger-debug",
+      ":core:strict-mode",
+      ":data:debug-impl",
+      ":ui:debug-drawer",
+    ]
+    releaseImplementation [
+      ":core:compose-diagnostic",
+      ":core:crashlytics",
+      ":core:logger-crashlytics",
+    ]
+    compileOnly [
+      ":core:metro-common",
+    ]
+    runtimeOnly [
+      :androidx-compose-runtime-tracing,
+      :androidx-profileinstaller,
+      :leakcanary-plumber,
+    ]
+    debugRuntimeOnly [
+      :leakcanary,
+    ]
+  }
+
+  buildHealth {
+    excludeUnused [
+      :jetbrains-compose-material3-adaptive-navigation3,
+      :jetbrains-compose-material3-adaptivenavigationsuite,
+      :jetbrains-navigation3-ui,
+      :mutator-core,
+      ":core:compose-diagnostic",
+      ":core:crashlytics",
+      ":core:logger-crashlytics",
+    ]
+  }
+}

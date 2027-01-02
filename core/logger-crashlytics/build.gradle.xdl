@@ -1,0 +1,39 @@
+kmpLibrary {
+  android {
+    namespace "app.rickandmorty.core.logger.crashlytics"
+    dependencies {
+      api [
+        ":core:startup",
+      ]
+      implementation [
+        :kermit-crashlytics,
+      ]
+    }
+  }
+  metro {}
+
+  dependencies {
+    implementation [
+      :kermit,
+    ]
+  }
+
+  sourceSets [
+    nativeMain: {
+      dependencies {
+        api [
+          ":core:startup",
+        ]
+        implementation [
+          :kermit-crashlytics,
+        ]
+      }
+    },
+  ]
+
+  buildHealth {
+    excludeUnused [
+      ":core:startup",
+    ]
+  }
+}

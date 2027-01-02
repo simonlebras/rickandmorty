@@ -1,0 +1,26 @@
+kmpLibrary {
+  android {
+    namespace "app.rickandmorty.data.theme.impl"
+    dependencies {
+      api [
+        ":core:process-lifecycle",
+        ":core:startup",
+      ]
+      implementation [
+        ":core:base",
+        :androidx-core,
+      ]
+    }
+  }
+  metro {}
+  serialization {}
+
+  dependencies {
+    api [
+      ":core:coroutines",
+      ":core:datastore",
+      ":data:theme-api",
+      :kotlinx-serialization-protobuf,
+    ]
+  }
+}

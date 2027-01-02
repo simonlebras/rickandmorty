@@ -1,0 +1,19 @@
+kmpLibrary {
+  android {
+    namespace "app.rickandmorty.core.navigation"
+  }
+  compose {}
+  metro {}
+  serialization {}
+
+  dependencies {
+    api [
+      ":core:metro-common",
+      :androidx-navigation3-runtime,
+      :kotlinx-collectionsimmutable,
+    ]
+    implementation [
+      :androidx-lifecycle-viewmodel-navigation3,
+    ]
+  }
+}

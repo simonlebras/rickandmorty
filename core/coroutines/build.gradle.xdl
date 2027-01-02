@@ -1,0 +1,12 @@
+kmpLibrary {
+  android {
+    namespace "app.rickandmorty.core.coroutines"
+  }
+  metro {}
+
+  dependencies {
+    api [
+      :kotlinx-coroutines-core,
+    ]
+  }
+}

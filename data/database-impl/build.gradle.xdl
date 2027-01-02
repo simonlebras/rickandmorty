@@ -1,0 +1,40 @@
+kmpLibrary {
+  android {
+    namespace "app.rickandmorty.data.database.impl"
+    consumerKeepRules [
+      "consumer-rules.pro",
+    ]
+    dependencies {
+      api [
+        ":core:metro-common",
+      ]
+    }
+  }
+  metro {}
+  room {}
+
+  optIn [
+    "org.mobilenativefoundation.store6.core.ExperimentalStoreApi",
+  ]
+
+  dependencies {
+    api [
+      ":core:coroutines",
+      ":data:database-api",
+      ":data:store",
+      :androidx-room-runtime,
+      :androidx-sqlite-bundled,
+      :store-room,
+    ]
+  }
+
+  sourceSets [
+    jvmMain: {
+      dependencies {
+        implementation [
+          :okio,
+        ]
+      }
+    },
+  ]
+}

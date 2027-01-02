@@ -1,0 +1,28 @@
+package app.rickandmorty.gradle.project
+
+/// A dependency entry: a project path string starting with `:` (such as `":core:base"`) or a version-catalog library alias symbol (such as `:okio`).
+type DependencyNotation = String | Symbol
+
+type SourceSetName = String where it in ["jvmMain", "nativeMain"]
+
+record Dependencies {
+  api: [DependencyNotation]?
+  implementation: [DependencyNotation]?
+}
+
+record TestDependencies {
+  implementation: [DependencyNotation]?
+}
+
+record AppDependencies {
+  implementation: [DependencyNotation]?
+  debugImplementation: [DependencyNotation]?
+  releaseImplementation: [DependencyNotation]?
+  compileOnly: [DependencyNotation]?
+  runtimeOnly: [DependencyNotation]?
+  debugRuntimeOnly: [DependencyNotation]?
+}
+
+record KmpSourceSet {
+  dependencies: Dependencies?
+}

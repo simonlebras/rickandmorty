@@ -1,0 +1,7 @@
+package app.rickandmorty.gradle.settings
+
+import xdl.gradle.bootstrap
+
+extension BuildHealthSettings for Settings {
+  buildHealth {}
+}

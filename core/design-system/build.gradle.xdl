@@ -1,0 +1,27 @@
+kmpLibrary {
+  android {
+    namespace "app.rickandmorty.core.designsystem"
+    androidResources true
+  }
+  compose {
+    resources {
+      packageOfResClass "app.rickandmorty.core.designsystem.resources"
+    }
+  }
+
+  dependencies {
+    api [
+      :coil-compose,
+      :jetbrains-compose-material3,
+      :jetbrains-compose-resources,
+      :jetbrains-compose-ui-tooling-preview,
+    ]
+    implementation [
+      ":core:l10n",
+      :compose-placeholder-material3,
+      :haze-glass,
+      :haze-glass-material3,
+      :jetbrains-navigation3-ui,
+    ]
+  }
+}

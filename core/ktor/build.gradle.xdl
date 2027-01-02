@@ -1,0 +1,26 @@
+kmpLibrary {
+  metro {}
+
+  dependencies {
+    api [
+      :ktor-client-core,
+    ]
+  }
+
+  sourceSets [
+    jvmMain: {
+      dependencies {
+        implementation [
+          :ktor-client-okhttp,
+        ]
+      }
+    },
+    nativeMain: {
+      dependencies {
+        implementation [
+          :ktor-client-darwin,
+        ]
+      }
+    },
+  ]
+}

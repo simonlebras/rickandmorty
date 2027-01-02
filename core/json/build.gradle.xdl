@@ -1,0 +1,9 @@
+kmpLibrary {
+  metro {}
+
+  dependencies {
+    api [
+      :kotlinx-serialization-json,
+    ]
+  }
+}

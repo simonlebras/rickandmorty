@@ -1,0 +1,8 @@
+kmpLibrary {
+  dependencies {
+    api [
+      :androidx-compose-runtime-annotation,
+      :kotlinx-coroutines-core,
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+package app.rickandmorty.gradle.project
+
+root AndroidLibrary with KotlinProject {
+  androidLibrary {
+    namespace: String
+    androidResources: Bool = false
+    dependencies: Dependencies?
+  }
+}
+
+root AndroidApp with KotlinProject {
+  androidApp {
+    namespace: String
+    applicationId: String
+    versionCode: Int
+    versionName: String
+    dependencies: AppDependencies?
+  }
+}
+
+extension AboutLibraries for AndroidApp {
+  aboutLibraries {}
+}
+
+extension Firebase for AndroidApp {
+  firebase {}
+}
+
+extension AppBaselineProfile for AndroidApp {
+  baselineProfile {
+    producer: String
+  }
+}
+
+root AndroidTest {
+  androidTest {
+    namespace: String
+    targetProjectPath: String
+    dependencies: TestDependencies?
+  }
+}
+
+extension TestBaselineProfile for AndroidTest {
+  baselineProfile {
+    managedDevices: [String]
+  }
+}

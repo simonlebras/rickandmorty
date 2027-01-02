@@ -1,0 +1,14 @@
+kmpLibrary {
+  android {
+    namespace "app.rickandmorty.core.processlifecycle"
+    dependencies {
+      api [
+        :androidx-lifecycle-common,
+      ]
+      implementation [
+        :androidx-lifecycle-process,
+      ]
+    }
+  }
+  metro {}
+}

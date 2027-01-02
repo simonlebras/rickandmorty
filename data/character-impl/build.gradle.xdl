@@ -1,0 +1,15 @@
+kmpLibrary {
+  metro {}
+  serialization {}
+
+  dependencies {
+    api [
+      ":data:character-api",
+    ]
+    implementation [
+      ":data:database-api",
+      ":data:rest",
+      ":data:store",
+    ]
+  }
+}

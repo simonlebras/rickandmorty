@@ -1,0 +1,9 @@
+kmpLibrary {
+  serialization {}
+
+  dependencies {
+    api [
+      :androidx-navigation3-runtime,
+    ]
+  }
+}

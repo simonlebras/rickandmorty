@@ -2,7 +2,6 @@
 aboutlibraries = "15.4.0-rc01"
 android-plugin = "9.7.0-alpha01"
 android-security-lints = "1.0.4"
-android-tools = "32.7.0-alpha01"
 androidx-activity = "1.14.0-alpha03"
 androidx-appcompat = "1.8.0"
 androidx-benchmark = "1.6.0-alpha04"
@@ -25,10 +24,10 @@ androidx-test-junit = "1.4.0-alpha04"
 androidx-test-uiautomator = "2.4.1"
 androidx-tracing = "2.1.0-alpha02"
 androidx-window = "1.6.0-alpha06"
+buildhealth = "3.21.0"
 coil = "3.7.0"
 compose-placeholder = "1.0.12"
 crashkios-crashlytics = "1.0.0-beta1"
-dependencyanalysis = "3.21.0"
 firebase-bom = "35.3.0"
 firebase-crashlytics-plugin = "3.0.8"
 firebase-perf-plugin = "2.0.2"
@@ -63,8 +62,6 @@ turbine = "1.2.1"
 [libraries]
 aboutlibraries-core = { group = "com.mikepenz", name = "aboutlibraries-core", version.ref = "aboutlibraries" }
 
-android-tools-common = { group = "com.android.tools", name = "common", version.ref = "android-tools" }
-android-tools-gradleapi = { group = "com.android.tools.build", name = "gradle-api", version.ref = "android-plugin" }
 android-tools-security-lints = { group = "com.android.security.lint", name = "lint", version.ref = "android-security-lints" }
 
 androidx-activity = { group = "androidx.activity", name = "activity", version.ref = "androidx-activity" }
@@ -191,21 +188,6 @@ truth = { group = "com.google.truth", name = "truth", version.ref = "truth" }
 turbine = { group = "app.cash.turbine", name = "turbine", version.ref = "turbine" }
 
 [plugins]
-# Convention plugins
-rickandmorty-aboutlibraries = { id = "app.rickandmorty.aboutlibraries" }
-rickandmorty-android-application = { id = "app.rickandmorty.android-application" }
-rickandmorty-android-library = { id = "app.rickandmorty.android-library" }
-rickandmorty-android-multiplatformlibrary = { id = "app.rickandmorty.android-multiplatformlibrary" }
-rickandmorty-android-test = { id = "app.rickandmorty.android-test" }
-rickandmorty-codehealth = { id = "app.rickandmorty.codehealth" }
-rickandmorty-compose = { id = "app.rickandmorty.compose" }
-rickandmorty-firebase-crashlytics = { id = "app.rickandmorty.firebase-crashlytics" }
-rickandmorty-firebase-perf = { id = "app.rickandmorty.firebase-perf" }
-rickandmorty-jvm-library = { id = "app.rickandmorty.jvm-library" }
-rickandmorty-kotlin-multiplatform = { id = "app.rickandmorty.kotlin-multiplatform" }
-rickandmorty-metro = { id = "app.rickandmorty.metro" }
-rickandmorty-root = { id = "app.rickandmorty.root" }
-
 aboutlibraries = { id = "com.mikepenz.aboutlibraries.plugin", version.ref = "aboutlibraries" }
 android-application = { id = "com.android.application", version.ref = "android-plugin" }
 android-library = { id = "com.android.library", version.ref = "android-plugin" }
@@ -215,9 +197,9 @@ android-settings = { id = "com.android.settings", version.ref = "android-plugin"
 android-test = { id = "com.android.test", version.ref = "android-plugin" }
 androidx-baselineprofile = { id = "androidx.baselineprofile", version.ref = "androidx-benchmark" }
 androidx-room = { id = "androidx.room3", version.ref = "androidx-room" }
+buildhealth = { id = "com.autonomousapps.build-health", version.ref = "buildhealth" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 compose-multiplatform = { id = "org.jetbrains.compose", version.ref = "jetbrains-compose" }
-dependencyanalysis = { id = "com.autonomousapps.dependency-analysis", version.ref = "dependencyanalysis" }
 firebase-crashlytics = { id = "com.google.firebase.crashlytics", version.ref = "firebase-crashlytics-plugin" }
 firebase-perf = { id = "com.google.firebase.firebase-perf", version.ref = "firebase-perf-plugin" }
 googleservices = { id = "com.google.gms.google-services", version.ref = "googleservices" }

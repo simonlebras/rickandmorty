@@ -1,0 +1,8 @@
+kmpLibrary {
+  dependencies {
+    api [
+      :androidx-room-common,
+      :kotlinx-coroutines-core,
+    ]
+  }
+}

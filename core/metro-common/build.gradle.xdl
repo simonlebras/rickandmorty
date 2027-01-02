@@ -1,0 +1,11 @@
+kmpLibrary {
+  android {
+    namespace "app.rickandmorty.core.metro.common"
+  }
+
+  dependencies {
+    api [
+      :metro-runtime,
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+androidLibrary {
+  namespace "app.rickandmorty.core.resources.app"
+  androidResources true
+
+  dependencies {
+    implementation [
+      :androidx-appcompat,
+      :androidx-core-splashscreen,
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+kmpLibrary {
+  android {
+    namespace "app.rickandmorty.ui.character"
+  }
+  compose {}
+  metro {}
+
+  dependencies {
+    api [
+      ":core:metro-common",
+      ":core:navigation",
+      ":data:character-api",
+      ":ui:character-api",
+      :androidx-lifecycle-viewmodel,
+    ]
+    implementation [
+      ":core:design-system",
+      ":core:l10n",
+      ":core:ui",
+      ":core:ui-tooling-preview",
+      ":ui:settings-api",
+      :androidx-lifecycle-runtime-compose,
+      :androidx-paging-common,
+      :androidx-paging-compose,
+      :jetbrains-compose-material3-adaptive-navigation3,
+      :jetbrains-compose-ui-tooling-preview,
+      :kotlinx-coroutines-core,
+      :metrox-viewmodel-compose,
+    ]
+  }
+}

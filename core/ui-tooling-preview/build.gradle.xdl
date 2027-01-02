@@ -1,0 +1,28 @@
+kmpLibrary {
+  android {
+    namespace "app.rickandmorty.core.ui.tooling.preview"
+    dependencies {
+      api [
+        :jetbrains-compose-ui-tooling,
+      ]
+      implementation [
+        ":core:resources-app",
+      ]
+    }
+  }
+  compose {}
+
+  dependencies {
+    implementation [
+      :coil-compose-core,
+      :jetbrains-compose-material3,
+    ]
+  }
+
+  buildHealth {
+    excludeUnused [
+      :jetbrains-compose-ui-tooling,
+      ":core:resources-app",
+    ]
+  }
+}

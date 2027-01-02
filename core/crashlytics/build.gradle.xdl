@@ -1,0 +1,14 @@
+androidLibrary {
+  namespace "app.rickandmorty.core.crashlytics"
+
+  metro {}
+
+  dependencies {
+    api [
+      ":core:startup",
+    ]
+    implementation [
+      :crashkios-crashlytics,
+    ]
+  }
+}
